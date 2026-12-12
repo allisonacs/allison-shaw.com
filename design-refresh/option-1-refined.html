@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Option 1 · Refined — Allison Shaw</title>
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    @font-face { font-family: 'Larsseit'; src: url('../fonts/33550C_2_0.woff2') format('woff2'); font-weight: 400; }
+    @font-face { font-family: 'Larsseit'; src: url('../fonts/33550C_1_0.woff2') format('woff2'); font-weight: 700; }
+
+    :root {
+      --paper: #fbfaf7;
+      --ink: #161a22;
+      --ink-muted: #565c68;
+      --rule: #e4e1d9;
+      --accent: #d6451b;       /* warm vermilion, 4.6:1 on paper */
+      --accent-strong: #a8330f;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 18px/1.6 Larsseit, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main, footer { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+    main { padding-top: 120px; padding-bottom: 96px; }
+
+    h1 {
+      margin: 0 0 24px;
+      font: 400 clamp(44px, 7vw, 68px)/1.05 Newsreader, Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+    h1 em { color: var(--accent); }
+    h2 {
+      margin: 0 0 40px;
+      font-weight: 400;
+      font-size: clamp(22px, 3vw, 27px);
+      line-height: 1.4;
+      letter-spacing: -0.005em;
+    }
+    p { margin: 0 0 20px; color: var(--ink-muted); }
+    p strong { color: var(--ink); font-weight: 700; }
+
+    a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--accent-strong); text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+    footer {
+      display: flex; justify-content: space-between; gap: 16px;
+      padding-top: 20px; padding-bottom: 32px;
+      border-top: 1px solid var(--rule);
+      font-size: 14px; color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    footer a { color: inherit; }
+    @media (max-width: 600px) { main { padding-top: 72px; } body { font-size: 17px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Hi, I’m <em>Allison.</em></h1>
+    <h2>I lead design systems: the foundations, tools and teams that help designers and engineers ship better products, faster.</h2>
+    <p>I’ve spent more than 15 years in product design, most of it on design systems. I care about making the best products I possibly can and I obsess over the details that go into elevating quality. Today I’m <strong>Director of Design for Spectrum</strong>, Adobe’s design system, where I lead a team of 23 across system foundations, implementations for web, iOS, Android and native desktop, and the tooling and support around them. Currently, we’re evolving into an AI-native system and we recently designed a new visual language for Adobe’s AI experiences, which is reshaping how customers experience Adobe AI products.</p>
+    <p>Before Adobe, I grew Garden, Zendesk’s open source design system, and led Design Systems there as Director. Earlier, I designed consumer products at Thumbtack, Twitter and Yelp, where I also built one of the industry’s first modern design systems.</p>
+    <p>You can find me all over the internet as <a href="http://linkedin.com/in/allisonacs">@allisonacs</a>.</p>
+  </main>
+  <footer>
+    <a href="https://www.linkedin.com/in/allisonacs">LinkedIn</a>
+    <span>© 2026 Allison Shaw</span>
+  </footer>
+</body>
+</html>

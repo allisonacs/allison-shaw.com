@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Option 2 · Editorial grid — Allison Shaw</title>
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    @font-face { font-family: 'Larsseit'; src: url('../fonts/33550C_2_0.woff2') format('woff2'); font-weight: 400; }
+    @font-face { font-family: 'Larsseit'; src: url('../fonts/33550C_1_0.woff2') format('woff2'); font-weight: 700; }
+
+    :root {
+      --paper: #f3f1ec;
+      --ink: #111111;
+      --muted: #4d4d4d;
+      --line: #111111;
+      --accent: #ff4f1a;        /* signal orange: used for fills & large type only */
+      --accent-text: #c2360a;   /* AA on paper for small text */
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font: 17px/1.6 Larsseit, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .frame { max-width: 1200px; margin: 0 auto; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+    .mono { font: 500 12px/1.4 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* top bar */
+    .bar { display: grid; grid-template-columns: 1fr auto auto; border-bottom: 1px solid var(--line); }
+    .bar > * { padding: 16px 24px; }
+    .bar > * + * { border-left: 1px solid var(--line); }
+    .bar a { text-decoration: none; }
+    .bar a:hover { background: var(--ink); color: var(--paper); }
+
+    /* hero */
+    .hero { padding: 96px 24px 72px; border-bottom: 1px solid var(--line); position: relative; }
+    .hero .kicker { display: inline-flex; gap: 10px; align-items: center; margin-bottom: 32px; }
+    .slash { display: inline-block; width: 14px; height: 14px; background: var(--accent); transform: skewX(-20deg); }
+    h1 {
+      margin: 0; max-width: 15ch;
+      font: 400 clamp(52px, 8.4vw, 112px)/0.98 'Instrument Serif', Georgia, serif;
+      letter-spacing: -0.025em;
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+
+    /* stats */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+    .stat { padding: 24px; min-height: 168px; display: flex; flex-direction: column; justify-content: space-between; }
+    .stat + .stat { border-left: 1px solid var(--line); }
+    .stat .num { font: 400 56px/1 'Instrument Serif', Georgia, serif; }
+    .stat .lbl { color: var(--muted); font-size: 15px; line-height: 1.4; }
+    .stat.hot { background: var(--accent); }
+    .stat.hot .lbl { color: var(--ink); }
+
+    /* timeline rows */
+    .row { display: grid; grid-template-columns: 240px 1fr; border-bottom: 1px solid var(--line); }
+    .row > * { padding: 32px 24px; }
+    .row .label { border-right: 1px solid var(--line); display: flex; gap: 10px; align-items: baseline; }
+    .row .label .mono { color: var(--accent-text); }
+    .row h2 { margin: 0 0 12px; font: 400 32px/1.15 'Instrument Serif', Georgia, serif; }
+    .row p { margin: 0; max-width: 62ch; color: var(--muted); }
+    .row p a { color: var(--accent-text); text-underline-offset: 3px; }
+
+    footer { display: flex; justify-content: space-between; padding: 16px 24px; white-space: nowrap; }
+    footer a { text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 860px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(3) { border-left: 0; }
+      .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .row { grid-template-columns: 1fr; }
+      .row .label { border-right: 0; border-bottom: 1px solid var(--line); padding-top: 16px; padding-bottom: 16px; }
+    }
+    @media (max-width: 520px) {
+      .bar { grid-template-columns: 1fr auto; }
+      .bar .role { display: none; }
+      .hero { padding: 56px 20px 48px; }
+      .stat { min-height: 132px; padding: 20px; }
+      .stat .num { font-size: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <nav class="bar mono">
+      <span>Allison Shaw</span>
+      <span class="role">Design Systems Leader</span>
+      <a href="https://www.linkedin.com/in/allisonacs">LinkedIn ↗</a>
+    </nav>
+
+    <header class="hero">
+      <div class="kicker mono"><span class="slash" aria-hidden="true"></span>Hi, I’m Allison</div>
+      <h1>I lead design systems: the foundations, tools and teams that help people ship <em>better products, faster.</em></h1>
+    </header>
+
+    <section class="stats" aria-label="At a glance">
+      <div class="stat"><span class="num">15+</span><span class="lbl">years in product design, most of it on design systems</span></div>
+      <div class="stat hot"><span class="num">23</span><span class="lbl">people on the Spectrum team I lead at Adobe</span></div>
+      <div class="stat"><span class="num">4</span><span class="lbl">platforms: web, iOS, Android and native desktop</span></div>
+      <div class="stat"><span class="num">1st</span><span class="lbl">wave of modern design systems, built at Yelp</span></div>
+    </section>
+
+    <section class="row">
+      <div class="label"><span class="mono">01 /</span><span class="mono">Now</span></div>
+      <div>
+        <h2>Director of Design, Spectrum at Adobe</h2>
+        <p>I lead a team of 23 across system foundations, implementations for web, iOS, Android and native desktop, and the tooling and support around them. We’re evolving into an AI-native system, and we recently designed a new visual language for Adobe’s AI experiences, which is reshaping how customers experience Adobe AI products.</p>
+      </div>
+    </section>
+    <section class="row">
+      <div class="label"><span class="mono">02 /</span><span class="mono">Before</span></div>
+      <div>
+        <h2>Director, Design Systems at Zendesk</h2>
+        <p>I grew Garden, Zendesk’s open source design system, and led Design Systems there.</p>
+      </div>
+    </section>
+    <section class="row">
+      <div class="label"><span class="mono">03 /</span><span class="mono">Earlier</span></div>
+      <div>
+        <h2>Thumbtack, Twitter &amp; Yelp</h2>
+        <p>I designed consumer products, and at Yelp built one of the industry’s first modern design systems. I care about making the best products I possibly can and obsess over the details that elevate quality. Find me all over the internet as <a href="http://linkedin.com/in/allisonacs">@allisonacs</a>.</p>
+      </div>
+    </section>
+
+    <footer class="mono">
+      <a href="https://www.linkedin.com/in/allisonacs">LinkedIn</a>
+      <span>© 2026 Allison Shaw</span>
+    </footer>
+  </div>
+</body>
+</html>
