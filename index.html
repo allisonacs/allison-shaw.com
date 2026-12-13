@@ -8,6 +8,43 @@
   <meta content="I lead design systems teams and build systems that deliver great user experience, are accessible by default and easy to adopt." name="description">
   <meta content="width=device-width, initial-scale=1" name="viewport">
   <meta content="Webflow" name="generator">
+  <script>
+    // Theme: follow the system setting unless the visitor picked one with the toggle.
+    // Runs before the stylesheets so the page never flashes the wrong theme.
+    (function () {
+      var root = document.documentElement;
+      var media = window.matchMedia('(prefers-color-scheme: dark)');
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) {}
+      if (stored === 'light' || stored === 'dark') root.setAttribute('data-theme', stored);
+
+      function active() {
+        return root.getAttribute('data-theme') || (media.matches ? 'dark' : 'light');
+      }
+      function sync() {
+        var theme = active();
+        root.setAttribute('data-theme-active', theme);
+        var button = document.getElementById('theme-toggle');
+        if (button) {
+          var next = theme === 'dark' ? 'light' : 'dark';
+          button.setAttribute('aria-label', 'Switch to ' + next + ' mode');
+          button.setAttribute('title', 'Switch to ' + next + ' mode');
+        }
+      }
+      sync();
+      if (media.addEventListener) media.addEventListener('change', sync);
+      else if (media.addListener) media.addListener(sync);
+
+      document.addEventListener('DOMContentLoaded', sync);
+      document.addEventListener('click', function (event) {
+        if (!event.target.closest || !event.target.closest('#theme-toggle')) return;
+        var next = active() === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
   <link href="css/normalize.css" rel="stylesheet" type="text/css">
   <link href="css/webflow.css" rel="stylesheet" type="text/css">
   <link href="css/allisonacs.webflow.css" rel="stylesheet" type="text/css">
@@ -18,6 +55,10 @@
   <link href="images/256.png" rel="apple-touch-icon">
 </head>
 <body>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+  </button>
   <header class="section" id="header">
     <div class="w-container" id="intro">
       <div class="w-row">

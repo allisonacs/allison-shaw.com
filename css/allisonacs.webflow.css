@@ -1,6 +1,41 @@
+/* Theme colors. Light is the default; dark inverts background and text.
+   An explicit choice (data-theme on <html>) wins over the system setting. */
+:root {
+  --color-bg: #fff;
+  --color-text: #1f2633;
+  --color-link: #2897f5;
+  --color-link-active: #006eca;
+  --color-rule: rgba(31, 38, 51, .12);
+  --color-muted: rgba(31, 38, 51, .35);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: #1f2633;
+    --color-text: #fff;
+    --color-link: #2897f5;
+    --color-link-active: #6cb8f8;
+    --color-rule: rgba(255, 255, 255, .12);
+    --color-muted: rgba(255, 255, 255, .45);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #1f2633;
+  --color-text: #fff;
+  --color-link: #2897f5;
+  --color-link-active: #6cb8f8;
+  --color-rule: rgba(255, 255, 255, .12);
+  --color-muted: rgba(255, 255, 255, .45);
+  color-scheme: dark;
+}
+
 body {
   font-family: Larsseit, Arial, sans-serif;
-  color: #1f2633;
+  background-color: var(--color-bg);
+  color: var(--color-text);
   font-size: 16px;
   line-height: 24px;
   font-weight: 400;
@@ -28,7 +63,7 @@ p {
 }
 
 a {
-  color: #2897f5;
+  color: var(--color-link);
   text-decoration: none;
 }
 
@@ -37,7 +72,7 @@ a:hover {
 }
 
 a:active {
-  color: #006eca;
+  color: var(--color-link-active);
 }
 
 a:focus {
@@ -107,7 +142,7 @@ a:focus {
 
 .body {
   font-family: Larsseit, Arial, sans-serif;
-  color: #1f2633;
+  color: var(--color-text);
   font-weight: 400;
 }
 
@@ -118,8 +153,8 @@ a:focus {
 .footer {
   padding-top: 12px;
   padding-bottom: 20px;
-  border-top: 1px solid rgba(0, 0, 0, .12);
-  color: rgba(31, 38, 51, .35);
+  border-top: 1px solid var(--color-rule);
+  color: var(--color-muted);
   font-size: 12px;
 }
 
@@ -147,6 +182,56 @@ a:focus {
 
 .link-yelp {
   color: hsla(0, 0%, 100%, .55);
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--color-rule);
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-muted);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Show the icon for the theme you would switch to. */
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+:root[data-theme-active="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+:root[data-theme-active="dark"] .theme-toggle .icon-moon {
+  display: none;
 }
 
 .nowrap {
