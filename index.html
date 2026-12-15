@@ -9,18 +9,32 @@
   <meta content="width=device-width, initial-scale=1" name="viewport">
   <meta content="Webflow" name="generator">
   <script>
-    // Theme: follow the system setting unless the visitor picked one with the toggle.
+    // Theme: follow the system setting. The toggle overrides it, and the override
+    // is saved, but only until the system setting itself changes.
     // Runs before the stylesheets so the page never flashes the wrong theme.
     (function () {
       var root = document.documentElement;
       var media = window.matchMedia('(prefers-color-scheme: dark)');
-      var stored = null;
-      try { stored = localStorage.getItem('theme'); } catch (e) {}
-      if (stored === 'light' || stored === 'dark') root.setAttribute('data-theme', stored);
-
-      function active() {
-        return root.getAttribute('data-theme') || (media.matches ? 'dark' : 'light');
+      function system() { return media.matches ? 'dark' : 'light'; }
+      function load() {
+        try { return JSON.parse(localStorage.getItem('theme')); } catch (e) { return null; }
       }
+      function save(value) {
+        try {
+          if (value) localStorage.setItem('theme', JSON.stringify(value));
+          else localStorage.removeItem('theme');
+        } catch (e) {}
+      }
+
+      // Keep a saved choice only if the system setting is still what it was when it was made.
+      var saved = load();
+      if (saved && saved.theme !== system() && saved.system === system()) {
+        root.setAttribute('data-theme', saved.theme);
+      } else {
+        save(null);
+      }
+
+      function active() { return root.getAttribute('data-theme') || system(); }
       function sync() {
         var theme = active();
         root.setAttribute('data-theme-active', theme);
@@ -31,16 +45,28 @@
           button.setAttribute('title', 'Switch to ' + next + ' mode');
         }
       }
+      function onSystemChange() {
+        // A change to the system setting wins over an earlier toggle.
+        root.removeAttribute('data-theme');
+        save(null);
+        sync();
+      }
       sync();
-      if (media.addEventListener) media.addEventListener('change', sync);
-      else if (media.addListener) media.addListener(sync);
+      if (media.addEventListener) media.addEventListener('change', onSystemChange);
+      else if (media.addListener) media.addListener(onSystemChange);
 
       document.addEventListener('DOMContentLoaded', sync);
       document.addEventListener('click', function (event) {
         if (!event.target.closest || !event.target.closest('#theme-toggle')) return;
         var next = active() === 'dark' ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
-        try { localStorage.setItem('theme', next); } catch (e) {}
+        if (next === system()) {
+          // Back to matching the system: follow it again.
+          root.removeAttribute('data-theme');
+          save(null);
+        } else {
+          root.setAttribute('data-theme', next);
+          save({ theme: next, system: system() });
+        }
         sync();
       });
     })();
